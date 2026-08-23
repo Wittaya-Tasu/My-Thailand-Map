@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="description" content="แต้มสีจังหวัดในประเทศไทยที่คุณเคยไป แล้วบันทึกเป็นภาพสวย ๆ เพื่อแชร์ต่อ" />
+    <meta property="og:title" content="แต้มไทย • My Thailand Map" />
+    <meta property="og:description" content="แผนที่บันทึก 77 จังหวัดที่คุณเคยไป" />
+    <meta property="og:image" content="./og.png" />
+    <meta property="og:type" content="website" />
+    <title>แต้มไทย • My Thailand Map</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="แต้มไทย หน้าแรก">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><strong>แต้มไทย</strong><small>MY THAILAND MAP</small></span>
+      </a>
+      <button id="reset-button" class="quiet-button" type="button">เริ่มใหม่</button>
+    </header>
+
+    <main>
+      <section id="select-view" class="view select-view" aria-labelledby="select-title">
+        <div class="intro-shell">
+          <div class="intro-copy">
+            <p class="eyebrow">YOUR TRAVEL FOOTPRINT</p>
+            <h1 id="select-title">คุณเคยไป<br /><em>จังหวัดไหน</em>แล้วบ้าง?</h1>
+            <p>เลือกทุกจังหวัดที่เคยเดินทางไป แล้วเราจะเปลี่ยนความทรงจำของคุณให้เป็นแผนที่สวย ๆ</p>
+          </div>
+
+          <aside class="selection-summary" aria-live="polite">
+            <span class="summary-label">เลือกแล้ว</span>
+            <div><strong id="selected-count">0</strong><span>/ 77 จังหวัด</span></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <small id="progress-copy">การเดินทางเพิ่งเริ่มต้น</small>
+          </aside>
+        </div>
+
+        <div class="tools-row">
+          <label class="search-box" for="province-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+            <input id="province-search" type="search" placeholder="ค้นหาจังหวัด..." autocomplete="off" />
+          </label>
+          <div class="bulk-actions">
+            <button id="select-all-button" type="button">เลือกทั้งหมด</button>
+            <button id="clear-button" type="button">ล้างที่เลือก</button>
+          </div>
+        </div>
+
+        <div id="regions-container" class="regions-grid"></div>
+        <p id="empty-search" class="empty-search" hidden>ไม่พบจังหวัดที่ค้นหา</p>
+
+        <div class="confirm-dock">
+          <div><span>แผนที่ของคุณ</span><strong><span id="dock-count">0</span> จังหวัด</strong></div>
+          <button id="confirm-button" class="primary-button" type="button" disabled>
+            ดูแผนที่ของฉัน
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="result-view" class="view result-view" aria-labelledby="result-title" hidden>
+        <div class="result-heading">
+          <button id="edit-button" class="back-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            แก้ไขจังหวัด
+          </button>
+          <div>
+            <p class="eyebrow">MY THAILAND MAP</p>
+            <h1 id="result-title">แผนที่การเดินทาง<em>ของฉัน</em></h1>
+          </div>
+          <div class="palette-control" aria-label="เลือกโทนสีแผนที่">
+            <span>โทนสี</span>
+            <div id="palette-options"></div>
+          </div>
+        </div>
+
+        <div class="result-layout">
+          <article id="share-card" class="map-card">
+            <div class="map-card-top">
+              <span>THAILAND · <span id="result-year"></span></span>
+              <span class="mini-brand">แต้มไทย</span>
+            </div>
+            <div class="map-stage">
+              <svg id="thailand-map" viewBox="0 0 560 1025" role="img" aria-label="แผนที่ประเทศไทยแสดงจังหวัดที่เคยไป"></svg>
+              <div id="map-tooltip" class="map-tooltip" role="status" hidden></div>
+            </div>
+            <div class="map-card-bottom">
+              <div><strong id="result-count">0</strong><span>จังหวัดที่เคยไป</span></div>
+              <div class="percentage"><strong id="result-percentage">0%</strong><span>ของประเทศไทย</span></div>
+              <div class="legend"><span><i class="visited-dot"></i>เคยไปแล้ว</span><span><i></i>ยังไม่ได้ไป</span></div>
+            </div>
+          </article>
+
+          <aside class="result-panel">
+            <div class="result-stat">
+              <span class="summary-label">TRAVEL PROGRESS</span>
+              <strong><span id="panel-count">0</span><small>/77</small></strong>
+              <p id="panel-message">ทุกจังหวัดคือหนึ่งเรื่องราวของคุณ</p>
+            </div>
+
+            <div class="region-breakdown">
+              <h2>ความคืบหน้าแต่ละภาค</h2>
+              <div id="region-stats"></div>
+            </div>
+
+            <div class="export-panel">
+              <h2>บันทึกและแชร์</h2>
+              <p>ไฟล์ภาพคมชัด พร้อมโพสต์บน Facebook และ Instagram</p>
+              <button id="download-portrait" class="primary-button" type="button">บันทึกภาพ 4:5</button>
+              <button id="download-square" class="secondary-button" type="button">บันทึกภาพ 1:1</button>
+              <button id="share-button" class="secondary-button share-button" type="button" hidden>แชร์ภาพ</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="visited-list-wrap">
+          <div><p class="eyebrow">VISITED PLACES</p><h2>จังหวัดที่เลือกไว้</h2></div>
+          <div id="visited-list" class="visited-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer>
+      <span>แต้มไทย — ทุกการเดินทางมีความหมาย</span>
+      <a href="./THIRD_PARTY_NOTICES.md">Map credits</a>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
