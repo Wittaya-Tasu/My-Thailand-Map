@@ -43,7 +43,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 28px 88px; }
 
 .intro-shell { display: grid; grid-template-columns: 1fr 320px; gap: 64px; align-items: end; padding: 76px 0 54px; }
 .eyebrow { margin: 0 0 18px; font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--accent); }
-.intro-copy h1, .result-heading h1 { margin: 0; font-size: clamp(3.35rem, 7vw, 6.4rem); font-weight: 300; line-height: .93; letter-spacing: -.055em; }
+.intro-copy h1, .result-heading h1 { margin: 0; font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 300; line-height: .93; letter-spacing: -.055em; }
 .intro-copy h1 em, .result-heading h1 em { font-family: Georgia, "Times New Roman", serif; color: var(--accent); font-weight: 400; }
 .intro-copy p:last-child { max-width: 580px; margin: 30px 0 0; font-size: 1.08rem; line-height: 1.8; color: var(--muted); }
 .selection-summary { background: var(--paper); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); border-radius: 28px; padding: 30px; }
@@ -102,7 +102,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 28px 88px; }
 .result-view { padding-top: 42px; }
 .result-heading { min-height: 170px; display: grid; grid-template-columns: 180px 1fr 180px; gap: 24px; align-items: center; border-bottom: 1px solid var(--line); }
 .result-heading > div:nth-child(2) { text-align: center; }
-.result-heading h1 { font-size: clamp(2.7rem, 5vw, 5.2rem); }
+.result-heading h1 { font-size: clamp(2.4rem, 4.5vw, 4.6rem); }
 .result-heading h1 em { display: block; }
 .back-button { justify-self: start; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 8px 0; color: var(--muted); cursor: pointer; }
 .back-button:hover { color: var(--ink); }
