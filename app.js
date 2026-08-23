@@ -2,6 +2,7 @@ import thailandMap from "./map-data.js";
 import { COLOR_PRESETS, PROVINCES, REGIONS } from "./provinces.js";
 
 const STORAGE_KEY = "taem-thai-state-v1";
+const EXPORT_SCALE = 3;
 const provinceById = new Map(PROVINCES.map((province) => [province.id, province]));
 const mapProvinceIds = new Set(thailandMap.locations.filter((location) => location.id !== "lksg").map((location) => location.id));
 
@@ -305,9 +306,12 @@ async function createShareBlob(format = "portrait") {
   const width = 1080;
   const height = portrait ? 1350 : 1080;
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = width * EXPORT_SCALE;
+  canvas.height = height * EXPORT_SCALE;
   const ctx = canvas.getContext("2d");
+  ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   const preset = currentPreset();
   const count = state.selected.size;
   const percentage = Math.round((count / 77) * 100);
@@ -347,7 +351,7 @@ async function createShareBlob(format = "portrait") {
       : state.selected.has(location.id) ? preset.color : "#d8ddd8";
     return `<path d="${location.path}" fill="${fill}" stroke="#fbfaf6" stroke-width="1.6"/>`;
   }).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1025" width="${mapWidth}" height="${mapHeight}">${paths}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1025" width="${Math.round(mapWidth * EXPORT_SCALE)}" height="${Math.round(mapHeight * EXPORT_SCALE)}">${paths}</svg>`;
   const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
   const mapUrl = URL.createObjectURL(svgBlob);
   const mapImage = new Image();
@@ -398,10 +402,10 @@ async function downloadImage(format, button) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `taem-thai-${format}-${state.selected.size}-provinces.png`;
+    link.download = `taem-thai-${format}-3x-${state.selected.size}-provinces.png`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("บันทึกภาพเรียบร้อยแล้ว");
+    showToast("บันทึกภาพความละเอียดสูง 3× เรียบร้อยแล้ว");
   } catch (error) {
     console.error(error);
     showToast("สร้างภาพไม่สำเร็จ กรุณาลองอีกครั้ง");
