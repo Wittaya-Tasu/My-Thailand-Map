@@ -74,7 +74,7 @@ function applyPreset() {
 function progressMessage(count) {
   if (count === 0) return "การเดินทางเพิ่งเริ่มต้น";
   if (count < 10) return "เริ่มเก็บเรื่องราวแล้ว";
-  if (count < 30) return "แผนที่กำลังมีสีสัน";
+  if (count < 30) return "ทุกจังหวัดคือหนึ่งความทรงจำ";
   if (count < 50) return "เดินทางมาไกลมาก";
   if (count < 77) return "ใกล้ครบทั่วไทยแล้ว";
   return "ครบทั้ง 77 จังหวัดแล้ว!";
@@ -109,7 +109,7 @@ function renderRegions(query = "") {
           <span class="region-code" aria-hidden="true">${region.icon}</span>
           <div class="region-title">
             <strong>${region.name}</strong>
-            <small>${selectedInRegion}/${allRegionProvinces.length} จังหวัด</small>
+            <small>${region.english} · ${selectedInRegion}/${allRegionProvinces.length} จังหวัด</small>
           </div>
           <button class="region-select" type="button" data-region="${region.id}">
             ${allSelected ? "ยกเลิกทั้งหมด" : "เลือกทั้งภาค"}
@@ -420,7 +420,7 @@ async function shareImage() {
     const file = new File([blob], "taem-thai.png", { type: "image/png" });
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({
-        title: "แผนที่การเดินทางของฉัน",
+        title: "แต้มไทย ของฉัน",
         text: `ฉันเคยไปแล้ว ${state.selected.size} จาก 77 จังหวัด`,
         files: [file],
       });
